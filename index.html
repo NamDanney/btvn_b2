@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Posts - Soft Delete</title>
+    <meta name="description" content="Ứng dụng quản lý posts với tính năng xóa mềm và ID tự tăng">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <span class="icon">📝</span>
+                    Quản Lý Posts
+                </h1>
+                <p class="header-subtitle">Soft Delete & Auto Increment ID</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Form thêm post mới -->
+            <section class="form-section">
+                <h2 class="section-title">
+                    <span class="icon">➕</span>
+                    Tạo Post Mới
+                </h2>
+                <form id="addPostForm" class="post-form">
+                    <div class="form-group">
+                        <label for="postTitle">Tiêu đề</label>
+                        <input type="text" id="postTitle" placeholder="Nhập tiêu đề bài viết..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postViews">Lượt xem</label>
+                        <input type="number" id="postViews" placeholder="Nhập số lượt xem..." value="0" min="0"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">✨</span>
+                        Tạo Post
+                    </button>
+                </form>
+            </section>
+
+            <!-- Bộ lọc -->
+            <section class="filter-section">
+                <div class="filter-group">
+                    <button id="showAll" class="filter-btn active">
+                        Tất cả
+                    </button>
+                    <button id="showActive" class="filter-btn">
+                        Hoạt động
+                    </button>
+                    <button id="showDeleted" class="filter-btn">
+                        Đã xóa
+                    </button>
+                </div>
+            </section>
+
+            <!-- Danh sách posts -->
+            <section class="posts-section">
+                <h2 class="section-title">
+                    <span class="icon">📋</span>
+                    Danh Sách Posts
+                </h2>
+                <div id="postsContainer" class="posts-container">
+                    <!-- Posts sẽ được render ở đây -->
+                </div>
+                <div id="loadingIndicator" class="loading">
+                    <div class="spinner"></div>
+                    <p>Đang tải dữ liệu...</p>
+                </div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <span class="empty-icon">📭</span>
+                    <p>Chưa có post nào</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
